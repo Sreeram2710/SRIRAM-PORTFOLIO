@@ -1,3 +1,4 @@
+import Navbar from "../components/Navbar";
 export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white">
@@ -33,6 +34,7 @@ export default function Home() {
 
         </div>
       </section>
+      <Navbar />
     </main>
   );
 }
