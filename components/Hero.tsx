@@ -1,11 +1,19 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export default function Hero() {
   return (
     <section
       id="home"
       className="flex min-h-screen items-center justify-center px-6 pt-24"
     >
-      <div className="max-w-5xl text-center">
-
+      <motion.div
+        className="max-w-5xl text-center"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
         <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
           Portfolio 2026
         </p>
@@ -38,8 +46,7 @@ export default function Hero() {
             Download CV
           </a>
         </div>
-
-      </div>
+      </motion.div>
     </section>
   );
 }
