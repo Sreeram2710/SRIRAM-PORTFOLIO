@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 const projects = [
   {
     title: "AI-Assisted Software Testing Framework",
@@ -66,68 +68,71 @@ export default function Projects() {
       id="projects"
       className="border-t border-white/10 bg-zinc-950 px-6 py-24"
     >
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-sm uppercase tracking-[0.3em] text-cyan-400">
-          Featured Projects
-        </p>
+      <Reveal>
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-3 text-sm uppercase tracking-[0.3em] text-cyan-400">
+            Featured Projects
+          </p>
 
-        <h2 className="text-4xl font-bold md:text-5xl">
-          Selected work and engineering projects.
-        </h2>
+          <h2 className="text-4xl font-bold md:text-5xl">
+            Selected work and engineering projects.
+          </h2>
 
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-400">
-          These projects demonstrate my experience across software development,
-          QA automation, mobile applications, and AI-assisted testing.
-        </p>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-400">
+            These projects demonstrate my experience across software
+            development, QA automation, mobile applications, and AI-assisted
+            testing.
+          </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className="group rounded-2xl border border-white/10 bg-black p-7 transition hover:-translate-y-1 hover:border-cyan-400/50"
-            >
-              <p className="text-sm font-semibold uppercase tracking-wider text-cyan-400">
-                {project.category}
-              </p>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="group rounded-2xl border border-white/10 bg-black p-7 transition hover:-translate-y-1 hover:border-cyan-400/50"
+              >
+                <p className="text-sm font-semibold uppercase tracking-wider text-cyan-400">
+                  {project.category}
+                </p>
 
-              <h3 className="mt-4 text-2xl font-bold text-white">
-                {project.title}
-              </h3>
+                <h3 className="mt-4 text-2xl font-bold text-white">
+                  {project.title}
+                </h3>
 
-              <p className="mt-4 leading-7 text-gray-400">
-                {project.description}
-              </p>
+                <p className="mt-4 leading-7 text-gray-400">
+                  {project.description}
+                </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-gray-300"
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-gray-300"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex gap-4">
+                  <a
+                    href={project.github}
+                    className="rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-400"
                   >
-                    {technology}
-                  </span>
-                ))}
-              </div>
+                    GitHub
+                  </a>
 
-              <div className="mt-8 flex gap-4">
-                <a
-                  href={project.github}
-                  className="rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-400"
-                >
-                  GitHub
-                </a>
-
-                <a
-                  href={project.demo}
-                  className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-cyan-400"
-                >
-                  View Project
-                </a>
-              </div>
-            </article>
-          ))}
+                  <a
+                    href={project.demo}
+                    className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-cyan-400"
+                  >
+                    View Project
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
